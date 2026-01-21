@@ -1,0 +1,33 @@
+<main class="main-container">
+  <div class="search-box">
+    <label for="search-input" class="search-label">Find the files containing text</label>
+    <input
+      type="text"
+      id="search-input"
+      class="search-input"
+      placeholder="Enter search text..."
+      (input)="onSearchInput($event)"
+    />
+
+    @if (isSearching()) {
+      <div class="status">Searching...</div>
+    }
+
+    @if (searchResults().length > 0) {
+      <div class="results">
+        <div class="results-header">Found {{ searchResults().length }} file(s):</div>
+        <ul class="results-list">
+          @for (file of searchResults(); track file) {
+            <li class="result-item">{{ file }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (!isConnected()) {
+      <div class="connection-error">Not connected to server</div>
+    }
+  </div>
+</main>
+
+<router-outlet />
